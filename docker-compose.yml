@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  worksheets-app:
+    build: .
+    ports:
+      - "8501:8501"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - PORT=8501
+    volumes:
+      # Embeddings folder
+      - ./data:/app/data
+
+      # Curriculum PDFs
+      - "./Grade 3 Curriculum Standards.pdf:/app/pdfs/Grade 3 Curriculum Standards.pdf:ro"
+      - "./Grade 4 Curriculum Standards.pdf:/app/pdfs/Grade 4 Curriculum Standards.pdf:ro"
+      - "./Grade 5 Curriculum Standards.pdf:/app/pdfs/Grade 5 Curriculum Standards.pdf:ro"
+      - "./Grade 6 Curriculum Standards.pdf:/app/pdfs/Grade 6 Curriculum Standards.pdf:ro"
+
+      # TopStars PDFs
+      - "./TopStars_3A_QTR_21-22_TB_001-168_LOW.pdf:/app/pdfs/TopStars_3A_QTR_21-22_TB_001-168_LOW.pdf:ro"
+      - "./TopStars_4A_QTR_21-22_TB_001-160_LOW.pdf:/app/pdfs/TopStars_4A_QTR_21-22_TB_001-160_LOW.pdf:ro"
+      - "./TopStars_5A_QTR_2021-2022_TB_001_160_LOW.pdf:/app/pdfs/TopStars_5A_QTR_2021-2022_TB_001_160_LOW.pdf:ro"
+      - "./TopStars_6A_QTR_2021-2022_TB_001-160_LOW.pdf:/app/pdfs/TopStars_6A_QTR_2021-2022_TB_001-160_LOW.pdf:ro"
+
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8501/_stcore/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
