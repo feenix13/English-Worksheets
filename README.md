@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Personalized English Worksheets (Qatar) - Agentic AI System
 
 An intelligent system that generates personalized English worksheets for Qatar's curriculum using agentic AI architecture with RAG (Retrieval-Augmented Generation).
@@ -149,3 +150,7 @@ This system demonstrates:
 ## License & Usage
 
 This system is designed for educational research and Qatar's curriculum implementation. Ensure compliance with OpenAI's usage policies and local educational guidelines.
+=======
+# English-Worksheets
+Personalized-Worksheets-Generator
+>>>>>>> c52289f6bbdb04ef69a69dabe93f8f7a33868422
